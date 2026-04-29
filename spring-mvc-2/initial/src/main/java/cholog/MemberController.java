@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class MemberController {
@@ -27,9 +28,9 @@ public class MemberController {
     }
 
     @GetMapping("/members")
+    @ResponseBody
     public ResponseEntity<List<Member>> read() {
-        // TODO: 저장된 모든 member 정보를 반환한다.
-        return null;
+        return ResponseEntity.ok().body(members);
     }
 
     @PutMapping("/members/{id}")
